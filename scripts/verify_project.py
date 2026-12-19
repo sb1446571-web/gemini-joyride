@@ -36,7 +36,9 @@ for build in ROOT.glob("*/build.gradle.kts"):
     check(mod in modules, f"{mod} is included in settings.gradle.kts")
     check("com.android.application" in text or "com.android.library" in text,
           f"{mod} applies Android plugin")
-    check("org.jetbrains.kotlin.android" in text, f"{mod} applies Kotlin plugin")
+    check("org.jetbrains.kotlin.android" not in text,
+          f"{mod} uses AGP built-in Kotlin (no legacy kotlin-android plugin)")
+    check("kotlinOptions {" not in text, f"{mod} has no legacy kotlinOptions DSL")
     check("compileSdk = 37" in text, f"{mod} compiles against SDK 37")
     check("minSdk = 33" in text, f"{mod} has minSdk 33")
     for dep in re.findall(r'project\("(:[^"]+)"\)', text):
