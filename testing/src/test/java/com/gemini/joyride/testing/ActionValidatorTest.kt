@@ -1,10 +1,7 @@
 package com.gemini.joyride.testing
 
 import com.gemini.joyride.core.Outcome
-import android.graphics.Rect
 import com.gemini.joyride.core.ScreenFrame
-import com.gemini.joyride.core.UiNode
-import com.gemini.joyride.core.UiSnapshot
 import com.gemini.joyride.gemini.ActionValidator
 import com.gemini.joyride.gemini.AgentAction
 import com.gemini.joyride.gemini.GeminiProvider
@@ -68,18 +65,6 @@ class ActionValidatorTest {
         var threw = false
         try { validator.instruction("x".repeat(9000)) } catch (e: IllegalArgumentException) { threw = true }
         assertTrue(threw)
-    }
-
-    @Test
-    fun clickOnSensitiveNodeRequiresConfirmation() {
-        val ui = UiSnapshot(
-            "com.example.messenger",
-            listOf(UiNode("Send", null, null, Rect(10, 10, 100, 60), true, false, false)),
-            0L,
-        )
-        val json = """{"actions":[{"type":"move","x":20,"y":20},{"type":"click"}]}"""
-        val result = validator.parse(json, frame, ui) as Outcome.Success
-        assertTrue(result.value.sensitive)
     }
 
     @Test

@@ -1,8 +1,14 @@
 package com.gemini.joyride
 
 import android.content.pm.PackageManager
+import android.graphics.Rect
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.gemini.joyride.core.Outcome
+import com.gemini.joyride.core.ScreenFrame
+import com.gemini.joyride.core.UiNode
+import com.gemini.joyride.core.UiSnapshot
+import com.gemini.joyride.gemini.ActionValidator
 import com.gemini.joyride.storage.SecureKeyStore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -50,5 +56,19 @@ class SmokeTest {
         assertTrue(reopened.hasApiKey())
         reopened.clearApiKey()
         assertEquals(null, reopened.loadApiKey())
+    }
+
+    /** Requires a real Rect, so it runs on the device rather than the JVM. */
+    @Test
+    fun clickOnSensitiveNodeRequiresConfirmation() {
+        val ui = UiSnapshot(
+            "com.example.messenger",
+            listOf(UiNode("Send", null, null, Rect(10, 10, 100, 60), true, false, false)),
+            0L,
+        )
+        val frame = ScreenFrame(1080, 2400, ByteArray(0), "digest", 0L)
+        val json = """{"actions":[{"type":"move","x":20,"y":20},{"type":"click"}]}"""
+        val result = ActionValidator().parse(json, frame, ui) as Outcome.Success
+        assertTrue(result.value.sensitive)
     }
 }
