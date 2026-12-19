@@ -64,7 +64,7 @@ class MainActivity : ComponentActivity() {
     private val captureRequest = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK && result.data != null) {
             val manager = getSystemService(MediaProjectionManager::class.java)
-            val token = manager.getMediaProjection(result.resultCode, result.data!!)
+            val token = manager.getMediaProjection(result.resultCode, result.data!!)!!
             ProjectionHolder.current = token
             val metrics = resources.displayMetrics
             capture.start(token, metrics.widthPixels, metrics.heightPixels, metrics.densityDpi)
@@ -360,8 +360,8 @@ class MainActivity : ComponentActivity() {
     private fun micGranted(): Boolean =
         checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
-    private fun update(transform: (UiState) -> UiState) {
-        runOnUiThread { ui = transform(ui) }
+    private fun update(transform: UiState.() -> UiState) {
+        runOnUiThread { ui = ui.transform() }
     }
 
     override fun onDestroy() {

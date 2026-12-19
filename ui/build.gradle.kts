@@ -22,7 +22,8 @@ dependencies {
     implementation(project(":voice"))
     implementation(project(":screen-capture"))
 
-    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
+    // 2026.09.00 (Compose 1.12.x) supports compileSdk 37.0; 1.13.x needs 37.1.
+    val composeBom = platform("androidx.compose:compose-bom:2026.09.00")
     implementation(composeBom)
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
