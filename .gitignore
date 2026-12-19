@@ -1,0 +1,15 @@
+.gradle/
+local.properties
+build/
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+keystore/
+*.jks
+*.p12
+
+# Local JVM verification artifacts
+.kotlin_check/

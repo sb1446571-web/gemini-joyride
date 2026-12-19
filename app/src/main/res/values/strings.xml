@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gemini Joyride</string>
+    <string name="controls_name">Gemini Joyride Controls</string>
+    <string name="widget_name">Start Gemini Joyride</string>
+    <string name="access">Reads visible UI text and performs approved taps/swipes during an authorized session. Enable only if you want cross-app control.</string>
+</resources>
