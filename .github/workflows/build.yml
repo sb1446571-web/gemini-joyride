@@ -30,7 +30,10 @@ jobs:
           echo "ANDROID_HOME=$ANDROID_HOME"
           sdkmanager --version
           yes | sdkmanager --licenses > /dev/null
-          sdkmanager --install "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+          # SDK 37 is published as the "android-37.0" package path.
+          sdkmanager --install "platforms;android-37.0" "build-tools;37.0.0" "platform-tools"
+          # AGP resolves compileSdk=37 to platforms/android-37.
+          ln -sfn "$ANDROID_HOME/platforms/android-37.0" "$ANDROID_HOME/platforms/android-37"
 
       - name: Set up Gradle 9.6.1
         uses: gradle/actions/setup-gradle@v4
